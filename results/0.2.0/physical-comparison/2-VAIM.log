@@ -1,0 +1,31 @@
+[    0.000] INFO  main: Started at 2026-12-07 01:38:08 MSK
+[    0.000] INFO  main: Agent agent=vaim/0.1.0 algo=VerusHash 2.3
+[    0.001] INFO  main: Pool url=stratum+tcp://127.0.0.1:45799
+[    0.001] INFO  main: Wallet wallet=offline-bench.ryzen-test
+[    0.001] INFO  main: Password pass=x
+[    0.001] INFO  main: Cpu workers=15
+[    0.022] INFO  api: Listening url=http://127.0.0.1:48601/
+[    0.022] INFO  net: Connecting host=127.0.0.1 port=45799 ssl=no
+[    0.023] INFO  pool: Set extra nonce nonce=20a1b2c3
+[    0.024] INFO  pool: Pool authorized miner wallet=offline-bench.ryzen-test
+[    0.024] INFO  job: Set job id=benchmark solution=09 clean=true
+[    0.068] INFO  pool: Accepted extra nonce subscription
+[    5.025] INFO  hash: total 19.124 MH/s avg (19.004 peak) accepted=0
+[    5.025] INFO  hash: cpu01 1.277 MH/s avg (1.279 peak) accepted=0
+[    5.025] INFO  hash: cpu02 1.279 MH/s avg (1.271 peak) accepted=0
+[    5.026] INFO  hash: cpu03 1.276 MH/s avg (1.26 peak) accepted=0
+[    5.026] INFO  hash: cpu04 1.276 MH/s avg (1.27 peak) accepted=0
+[    5.026] INFO  hash: cpu05 1.271 MH/s avg (1.269 peak) accepted=0
+[    5.026] INFO  hash: cpu06 1.276 MH/s avg (1.275 peak) accepted=0
+[    5.026] INFO  hash: cpu07 1.27 MH/s avg (1.266 peak) accepted=0
+[    5.026] INFO  hash: cpu08 1.282 MH/s avg (1.271 peak) accepted=0
+[    5.026] INFO  hash: cpu09 1.27 MH/s avg (1.269 peak) accepted=0
+[    5.027] INFO  hash: cpu10 1.277 MH/s avg (1.27 peak) accepted=0
+[    5.027] INFO  hash: cpu11 1.27 MH/s avg (1.245 peak) accepted=0
+[    5.027] INFO  hash: cpu12 1.276 MH/s avg (1.265 peak) accepted=0
+[    5.027] INFO  hash: cpu13 1.275 MH/s avg (1.271 peak) accepted=0
+[    5.027] INFO  hash: cpu14 1.283 MH/s avg (1.267 peak) accepted=0
+[    5.027] INFO  hash: cpu15 1.266 MH/s avg (1.256 peak) accepted=0
+[    7.030] WARN  net: Connection lost host=127.0.0.1 port=45799 ssl=no: Interrupted system call (os error 4)
+[    7.228] INFO  main: Shutting down
+resources rss_kib=11008 user_s=106.68 sys_s=0.00

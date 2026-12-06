@@ -100,8 +100,14 @@ def main():
         log.seek(0)
         output = log.read()
         rates = [float(x) for x in re.findall(r"total ([0-9.]+) MH/s avg", output)]
+        worker_match = re.search(r"Cpu workers=(\d+)", output) if args.vaim else None
+        worker_count = int(worker_match.group(1)) if worker_match else (
+            measurements[0]["threads"] if measurements else None
+        )
+        if worker_count != args.threads:
+            raise RuntimeError(f"requested {args.threads} workers, observed {worker_count}")
         resources = re.findall(r"resources rss_kib=(\d+) user_s=([0-9.]+) sys_s=([0-9.]+)", output)
-        print(json.dumps({"vaim": args.vaim, "threads": args.threads, "seconds": args.seconds,
+        print(json.dumps({"vaim": args.vaim, "threads": worker_count, "seconds": args.seconds,
                           "shares_mock": shares, "vaim_reported_mhs": rates,
                           "resources": resources[-1] if resources else None,
                           "status": measurements}, separators=(",", ":")))

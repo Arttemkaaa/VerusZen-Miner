@@ -77,7 +77,8 @@ private:
 };
 
 void mine(State& state, std::size_t worker, Kernel kernel, int cpu, bool benchmark);
-std::vector<int> available_cpus();
+enum class Placement { spread, compact };
+std::vector<int> available_cpus(Placement placement);
 std::string cpu_name();
 
 } // namespace vz

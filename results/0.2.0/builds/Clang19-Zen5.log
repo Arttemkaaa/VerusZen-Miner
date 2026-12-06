@@ -1,0 +1,116 @@
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Get:1 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libllvm19 amd64 1:19.1.1-1ubuntu1~24.04.2 [28.7 MB]
+Get:2 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 clang-19 amd64 1:19.1.1-1ubuntu1~24.04.2 [78.9 kB]
+Get:3 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 libclang-common-19-dev amd64 1:19.1.1-1ubuntu1~24.04.2 [743 kB]
+Get:4 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 libclang-cpp19 amd64 1:19.1.1-1ubuntu1~24.04.2 [14.3 MB]
+Get:5 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 libclang1-19 amd64 1:19.1.1-1ubuntu1~24.04.2 [8272 kB]
+Get:6 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 lld-19 amd64 1:19.1.1-1ubuntu1~24.04.2 [1450 kB]
+Get:7 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 llvm-19-linker-tools amd64 1:19.1.1-1ubuntu1~24.04.2 [1314 kB]
+Fetched 54.9 MB in 11s (5020 kB/s)
+Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2)
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /mnt/d/versus-miner/.research/llvm19/root/usr/lib/llvm-19/bin
+-- The C compiler identification is Clang 19.1.1
+-- The CXX compiler identification is Clang 19.1.1
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /mnt/d/versus-miner/.research/llvm19/root/usr/lib/llvm-19/bin/clang - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /mnt/d/versus-miner/.research/llvm19/root/usr/lib/llvm-19/bin/clang++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+CMake Error at CMakeLists.txt:18 (message):
+  LTO unavailable: Change Dir:
+  '/mnt/d/versus-miner/build-02-clang19-zen5/CMakeFiles/_CMakeLTOTest-CXX/bin'
+
+
+
+
+  Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f
+  Makefile
+
+  /usr/bin/cmake
+  -S/mnt/d/versus-miner/build-02-clang19-zen5/CMakeFiles/_CMakeLTOTest-CXX/src
+  -B/mnt/d/versus-miner/build-02-clang19-zen5/CMakeFiles/_CMakeLTOTest-CXX/bin
+  --check-build-system CMakeFiles/Makefile.cmake 0
+
+  /usr/bin/cmake -E cmake_progress_start
+  /mnt/d/versus-miner/build-02-clang19-zen5/CMakeFiles/_CMakeLTOTest-CXX/bin/CMakeFiles
+  /mnt/d/versus-miner/build-02-clang19-zen5/CMakeFiles/_CMakeLTOTest-CXX/bin//CMakeFiles/progress.marks
+
+
+  /usr/bin/gmake -f CMakeFiles/Makefile2 all
+
+  gmake[1]: Entering directory
+  '/mnt/d/versus-miner/build-02-clang19-zen5/CMakeFiles/_CMakeLTOTest-CXX/bin'
+
+
+  /usr/bin/gmake -f CMakeFiles/foo.dir/build.make CMakeFiles/foo.dir/depend
+
+  gmake[2]: Entering directory
+  '/mnt/d/versus-miner/build-02-clang19-zen5/CMakeFiles/_CMakeLTOTest-CXX/bin'
+
+
+  cd
+  /mnt/d/versus-miner/build-02-clang19-zen5/CMakeFiles/_CMakeLTOTest-CXX/bin
+  && /usr/bin/cmake -E cmake_depends "Unix Makefiles"
+  /mnt/d/versus-miner/build-02-clang19-zen5/CMakeFiles/_CMakeLTOTest-CXX/src
+  /mnt/d/versus-miner/build-02-clang19-zen5/CMakeFiles/_CMakeLTOTest-CXX/src
+  /mnt/d/versus-miner/build-02-clang19-zen5/CMakeFiles/_CMakeLTOTest-CXX/bin
+  /mnt/d/versus-miner/build-02-clang19-zen5/CMakeFiles/_CMakeLTOTest-CXX/bin
+  /mnt/d/versus-miner/build-02-clang19-zen5/CMakeFiles/_CMakeLTOTest-CXX/bin/CMakeFiles/foo.dir/DependInfo.cmake
+
+
+  gmake[2]: Leaving directory
+  '/mnt/d/versus-miner/build-02-clang19-zen5/CMakeFiles/_CMakeLTOTest-CXX/bin'
+
+
+  /usr/bin/gmake -f CMakeFiles/foo.dir/build.make CMakeFiles/foo.dir/build
+
+  gmake[2]: Entering directory
+  '/mnt/d/versus-miner/build-02-clang19-zen5/CMakeFiles/_CMakeLTOTest-CXX/bin'
+
+
+  [ 25%] Building CXX object CMakeFiles/foo.dir/foo.cpp.o
+
+  /mnt/d/versus-miner/.research/llvm19/root/usr/lib/llvm-19/bin/clang++
+  -flto=thin -MD -MT CMakeFiles/foo.dir/foo.cpp.o -MF
+  CMakeFiles/foo.dir/foo.cpp.o.d -o CMakeFiles/foo.dir/foo.cpp.o -c
+  /mnt/d/versus-miner/build-02-clang19-zen5/CMakeFiles/_CMakeLTOTest-CXX/src/foo.cpp
+
+
+  [ 50%] Linking CXX static library libfoo.a
+
+  /usr/bin/cmake -P CMakeFiles/foo.dir/cmake_clean_target.cmake
+
+  /usr/bin/cmake -E cmake_link_script CMakeFiles/foo.dir/link.txt --verbose=1
+
+  "CMAKE_CXX_COMPILER_AR-NOTFOUND" cr libfoo.a CMakeFiles/foo.dir/foo.cpp.o
+
+  Error running link command: No such file or directory
+
+  gmake[2]: *** [CMakeFiles/foo.dir/build.make:101: libfoo.a] Error 2
+
+  gmake[2]: Leaving directory
+  '/mnt/d/versus-miner/build-02-clang19-zen5/CMakeFiles/_CMakeLTOTest-CXX/bin'
+
+
+  gmake[1]: *** [CMakeFiles/Makefile2:88: CMakeFiles/foo.dir/all] Error 2
+
+  gmake[1]: Leaving directory
+  '/mnt/d/versus-miner/build-02-clang19-zen5/CMakeFiles/_CMakeLTOTest-CXX/bin'
+
+
+  gmake: *** [Makefile:94: all] Error 2
+
+
+
+
+
+-- Configuring incomplete, errors occurred!

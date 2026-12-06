@@ -1,0 +1,6 @@
+VerusZen 0.2.0 | VerusHash 2.3 | AMD Ryzen 9 9950X 16-Core Processor | vaes-vpcl512 | threads=31
+Connecting to 127.0.0.1:47375
+Share accepted id=3 job=benchmark rtt_ms=20
+Share accepted id=4 job=benchmark rtt_ms=10
+{"affinity":false,"algorithm":"VerusHash 2.3","connections":1,"cpu":{"features":{"aes_pclmul":true,"avx2":true,"avx512f":true,"vaes":true,"vpclmulqdq":true},"kernel":"vaes-vpcl512","model":"AMD Ryzen 9 9950X 16-Core Processor"},"hashrate":{"10s":36542804.52355538,"60s":36542804.52355538,"900s":36542804.52355538,"total_hs":36542804.52355538},"job":null,"mode":"mining","pool":null,"pool_effective_hs":{"60s":66987475.51832748,"900s":66987475.51832748},"pool_rtt_ms":18.5136428,"resources":{"cpu_seconds":254.053006,"max_rss_kib":3840},"shares":{"accepted":2,"duplicate":0,"local_stale":0,"queue_dropped":0,"rejected":0,"stale":0,"unconfirmed":0},"threads":31,"total_hashes":292872192,"uptime_seconds":8.014496857,"version":"0.2.0","worker":"ryzen-test"}
+resources rss_kib=3840 user_s=254.03 sys_s=0.02

@@ -1,0 +1,9 @@
+VerusZen 0.2.0 | VerusHash 2.3 | AMD Ryzen 9 9950X 16-Core Processor | interleave2 | threads=31
+Connecting to 127.0.0.1:47691
+Share accepted id=3 job=benchmark rtt_ms=20
+Share accepted id=4 job=benchmark rtt_ms=20
+Share accepted id=5 job=benchmark rtt_ms=19
+Share accepted id=6 job=benchmark rtt_ms=19
+Share accepted id=7 job=benchmark rtt_ms=21
+{"affinity":false,"algorithm":"VerusHash 2.3","connections":1,"cpu":{"amd_family":26,"features":{"aes_pclmul":true,"avx2":true,"avx512f":true,"vaes":true,"vpclmulqdq":true},"kernel":"interleave2","model":"AMD Ryzen 9 9950X 16-Core Processor"},"hashrate":{"10s":42788572.96680887,"60s":42788572.96680887,"900s":42788572.96680887,"total_hs":42788572.96680887},"job":null,"mode":"mining","pool":null,"pool_effective_hs":{"60s":166992723.92422637,"900s":166992723.92422637},"pool_rtt_ms":20.492063560000002,"resources":{"cpu_seconds":263.537687,"max_rss_kib":3840},"shares":{"accepted":5,"duplicate":0,"local_stale":0,"queue_dropped":0,"rejected":0,"stale":0,"unconfirmed":0},"threads":31,"total_hashes":343906304,"uptime_seconds":8.037339882,"version":"0.2.0","worker":"ryzen-test"}
+resources rss_kib=3840 user_s=263.49 sys_s=0.04

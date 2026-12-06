@@ -4,6 +4,7 @@
 #include <cmath>
 #include <cstring>
 #include <fstream>
+#include <map>
 #include <random>
 #include <set>
 #include <stdexcept>
@@ -20,6 +21,7 @@ constexpr std::size_t nonce_offset = 108;
 constexpr std::size_t time_offset = 100;
 constexpr std::size_t solution_offset = header_size + compact_size;
 constexpr std::size_t range_size = 1024;
+static_assert(range_size % 4 == 0);
 constexpr std::size_t queue_limit = 256;
 
 void copy_field(const Json& param, std::span<uint8_t> to) {
@@ -215,6 +217,7 @@ void mine(State& state, std::size_t worker, Kernel kernel, int cpu, bool benchma
             throw std::runtime_error("CPU affinity failed for CPU " + std::to_string(cpu));
     }
     Hasher hasher(kernel);
+    const auto width = hasher.width();
     std::shared_ptr<const Job> prepared;
     auto& count = state.workers[worker].hashes;
     while (!state.stop.load(std::memory_order_relaxed)) {
@@ -230,31 +233,67 @@ void mine(State& state, std::size_t worker, Kernel kernel, int cpu, bool benchma
         // One monotonic allocator for the process. It never resets on notify,
         // target changes, failover, or subscription renewals.
         const uint64_t start = state.nonce_cursor.fetch_add(range_size, std::memory_order_relaxed);
-        for (std::size_t i = 0; i < range_size; ++i) {
-            const uint64_t nonce = start + i;
-            const auto digest = hasher.hash(nonce);
-            if (!benchmark && meets_target(digest, next->target)) state.queue({next, nonce, digest});
+        if (hasher.batched()) {
+            std::array<Digest, 4> digests;
+            for (std::size_t i = 0; i < range_size; i += width) {
+                hasher.hash_batch(start + i, digests);
+                if (benchmark) continue;
+                for (unsigned lane = 0; lane < width; ++lane) {
+                    if (meets_target(digests[lane], next->target))
+                        state.queue({next, start + i + lane, digests[lane]});
+                }
+            }
+        } else {
+            for (std::size_t i = 0; i < range_size; ++i) {
+                const uint64_t nonce = start + i;
+                const auto digest = hasher.hash(nonce);
+                if (!benchmark && meets_target(digest, next->target)) state.queue({next, nonce, digest});
+            }
         }
         count.fetch_add(range_size, std::memory_order_relaxed);
     }
 }
 
-std::vector<int> available_cpus() {
+std::vector<int> available_cpus(Placement placement) {
     cpu_set_t mask;
     CPU_ZERO(&mask);
     if (sched_getaffinity(0, sizeof(mask), &mask) != 0) throw std::runtime_error("sched_getaffinity failed");
-    std::vector<int> primary, siblings;
+    struct Domain { std::vector<int> primary, siblings; };
+    std::vector<Domain> domains;
+    std::map<std::string, std::size_t> domain_indices;
     std::set<std::string> sibling_groups;
     for (int cpu = 0; cpu < CPU_SETSIZE; ++cpu) {
         if (!CPU_ISSET(cpu, &mask)) continue;
-        const std::string path = "/sys/devices/system/cpu/cpu" + std::to_string(cpu) + "/topology/";
-        std::string group;
-        std::ifstream file(path + "thread_siblings_list");
-        if (!std::getline(file, group) || group.empty()) group = std::to_string(cpu);
-        (sibling_groups.insert(std::move(group)).second ? primary : siblings).push_back(cpu);
+        const std::string path = "/sys/devices/system/cpu/cpu" + std::to_string(cpu);
+        std::string group, shared_cache, level;
+        std::ifstream siblings(path + "/topology/thread_siblings_list");
+        if (!std::getline(siblings, group) || group.empty()) group = std::to_string(cpu);
+        if (placement == Placement::spread) {
+            // Zen exposes its last-level cache as cache index 3. Verify the
+            // published level and use one group if sysfs lacks that entry.
+            std::ifstream(path + "/cache/index3/level") >> level;
+            if (level == "3") std::ifstream(path + "/cache/index3/shared_cpu_list") >> shared_cache;
+        }
+        const auto [id, new_domain] = domain_indices.try_emplace(std::move(shared_cache), domains.size());
+        if (new_domain) domains.emplace_back();
+        auto& domain = domains[id->second];
+        (sibling_groups.insert(std::move(group)).second ? domain.primary : domain.siblings).push_back(cpu);
     }
-    primary.insert(primary.end(), siblings.begin(), siblings.end());
-    return primary;
+
+    std::vector<int> ordered;
+    const auto append = [&](const auto select) {
+        for (std::size_t i = 0;; ++i) {
+            const auto before = ordered.size();
+            for (const auto& domain : domains) {
+                const auto& cpus = domain.*select;
+                if (i < cpus.size()) ordered.push_back(cpus[i]);
+            }
+            if (before == ordered.size()) break;
+        }
+    };
+    append(&Domain::primary);
+    append(&Domain::siblings);
+    return ordered;
 }
 
 std::string cpu_name() {

@@ -118,7 +118,7 @@ public:
     void run(int pool_index) {
         state_.pool_index = pool_index;
         ++state_.connections;
-        request(1, "mining.subscribe", Json::array({"VerusZen/0.1.0"}));
+        request(1, "mining.subscribe", Json::array({"VerusZen/" VERUSZEN_VERSION}));
         while (!state_.stop) {
             const short events = ready(socket_, POLLIN, 20);
             if (events & POLLIN) read_messages();

@@ -1,0 +1,68 @@
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Get:1 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 llvm-19 amd64 1:19.1.1-1ubuntu1~24.04.2 [17.8 MB]
+Fetched 17.8 MB in 5s (3781 kB/s)
+Ubuntu LLVM version 19.1.1
+  Optimized build.
+-- The C compiler identification is Clang 19.1.1
+-- The CXX compiler identification is Clang 19.1.1
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /mnt/d/versus-miner/.research/llvm19/root/usr/lib/llvm-19/bin/clang - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /mnt/d/versus-miner/.research/llvm19/root/usr/lib/llvm-19/bin/clang++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.83.0/BoostConfig.cmake (found version "1.83.0")  
+-- Found nlohmann_json: /usr/share/cmake/nlohmann_json/nlohmann_jsonConfig.cmake (found suitable version "3.11.3", minimum required is "3.11") 
+-- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+-- Configuring done (27.0s)
+-- Generating done (0.2s)
+-- Build files have been written to: /mnt/d/versus-miner/build-02-clang19-retry
+[  6%] Building C object CMakeFiles/verushash.dir/vendor/crypto/haraka.c.o
+[ 20%] Building CXX object CMakeFiles/verushash_vex.dir/vendor/crypto/verus_clhash.cpp.o
+[ 26%] Building CXX object CMakeFiles/verushash.dir/vendor/crypto/verus_clhash.cpp.o
+[ 26%] Building C object CMakeFiles/verushash.dir/vendor/crypto/haraka_portable.c.o
+[ 33%] Building CXX object CMakeFiles/verushash.dir/vendor/crypto/verus_clhash_portable.cpp.o
+[ 40%] Building CXX object CMakeFiles/verushash.dir/vendor/crypto/verus_hash.cpp.o
+[ 53%] Building CXX object CMakeFiles/verushash.dir/vendor/crypto/uint256.cpp.o
+[ 53%] Building CXX object CMakeFiles/verushash.dir/vendor/crypto/utilstrencodings.cpp.o
+[ 53%] Built target verushash_vex
+[ 60%] Linking CXX static library libverushash.a
+[ 60%] Built target verushash
+[ 80%] Building CXX object CMakeFiles/veruszen.dir/src/hash.cpp.o
+[ 80%] Building CXX object CMakeFiles/veruszen.dir/src/hash_parallel.cpp.o
+[ 80%] Building CXX object CMakeFiles/veruszen.dir/src/main.cpp.o
+[ 86%] Building CXX object CMakeFiles/veruszen.dir/src/work.cpp.o
+[ 93%] Building CXX object CMakeFiles/veruszen.dir/src/net.cpp.o
+In file included from /mnt/d/versus-miner/src/hash.cpp:4:
+In file included from /mnt/d/versus-miner/vendor/crypto/verus_hash.h:18:
+/mnt/d/versus-miner/vendor/crypto/uint256.h:84:39: warning: unused parameter 'nType' [-Wunused-parameter]
+   84 |     unsigned int GetSerializeSize(int nType, int nVersion) const
+      |                                       ^
+/mnt/d/versus-miner/vendor/crypto/uint256.h:84:50: warning: unused parameter 'nVersion' [-Wunused-parameter]
+   84 |     unsigned int GetSerializeSize(int nType, int nVersion) const
+      |                                                  ^
+/mnt/d/versus-miner/vendor/crypto/uint256.h:90:35: warning: unused parameter 'nType' [-Wunused-parameter]
+   90 |     void Serialize(Stream& s, int nType, int nVersion) const
+      |                                   ^
+/mnt/d/versus-miner/vendor/crypto/uint256.h:90:46: warning: unused parameter 'nVersion' [-Wunused-parameter]
+   90 |     void Serialize(Stream& s, int nType, int nVersion) const
+      |                                              ^
+/mnt/d/versus-miner/vendor/crypto/uint256.h:96:37: warning: unused parameter 'nType' [-Wunused-parameter]
+   96 |     void Unserialize(Stream& s, int nType, int nVersion)
+      |                                     ^
+/mnt/d/versus-miner/vendor/crypto/uint256.h:96:48: warning: unused parameter 'nVersion' [-Wunused-parameter]
+   96 |     void Unserialize(Stream& s, int nType, int nVersion)
+      |                                                ^
+6 warnings generated.
+[100%] Linking CXX executable veruszen
+[100%] Built target veruszen
+VerusHash 2.3 self-test passed for all supported kernels

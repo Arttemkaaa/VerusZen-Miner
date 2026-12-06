@@ -1,0 +1,4 @@
+VerusZen 0.2.0 | VerusHash 2.3 | AMD Ryzen 9 9950X 16-Core Processor | interleave2 | threads=31
+Connecting to 127.0.0.1:46433
+{"affinity":false,"algorithm":"VerusHash 2.3","connections":1,"cpu":{"amd_family":26,"features":{"aes_pclmul":true,"avx2":true,"avx512f":true,"vaes":true,"vpclmulqdq":true},"kernel":"interleave2","model":"AMD Ryzen 9 9950X 16-Core Processor"},"hashrate":{"10s":41424942.17952018,"60s":41424942.17952018,"900s":41424942.17952018,"total_hs":41424942.17952018},"job":null,"mode":"mining","pool":null,"pool_effective_hs":{"60s":0.0,"900s":0.0},"pool_rtt_ms":0.0,"resources":{"cpu_seconds":257.600387,"max_rss_kib":3840},"shares":{"accepted":0,"duplicate":0,"local_stale":0,"queue_dropped":0,"rejected":0,"stale":0,"unconfirmed":0},"threads":31,"total_hashes":332683264,"uptime_seconds":8.030989218,"version":"0.2.0","worker":"ryzen-test"}
+resources rss_kib=3840 user_s=257.58 sys_s=0.01

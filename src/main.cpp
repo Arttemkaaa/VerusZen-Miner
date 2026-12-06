@@ -25,6 +25,7 @@ struct Options {
     std::string wallet, worker;
     std::optional<std::string> hash_hex;
     std::optional<Kernel> kernel;
+    Placement placement = Placement::spread;
     unsigned seconds = 20, threads = 0, api_port = 4048;
     bool benchmark = false, self_test = false, help = false, version = false;
     bool pin = true, thread_stats = false, api_explicit = false, time_limit = false;
@@ -66,6 +67,12 @@ Options parse_options(int argc, char** argv) {
         else if (key == "--debug") options.pool.debug = true;
         else if (key == "--thread-stats") options.thread_stats = true;
         else if (key == "--no-affinity") options.pin = false;
+        else if (key == "--placement") {
+            const auto value_name = value();
+            if (value_name == "spread") options.placement = Placement::spread;
+            else if (value_name == "compact") options.placement = Placement::compact;
+            else throw std::runtime_error("expected --placement spread or compact");
+        }
         else if (key == "--share-timeout") options.pool.share_timeout = std::chrono::seconds(number(value(), 1, 600));
         else if (key == "--job-timeout") options.pool.job_timeout = std::chrono::seconds(number(value(), 10, 3600));
         else if (key == "--api-port") {
@@ -74,13 +81,13 @@ Options parse_options(int argc, char** argv) {
         } else if (key == "--kernel") {
             const auto mode = value();
             if (mode == "auto") options.kernel.reset();
-            else if (mode == "portable") options.kernel = Kernel::portable;
-            else if (mode == "aes") options.kernel = Kernel::aes;
-            else if (mode == "aes-avx") options.kernel = Kernel::aes_avx;
-            else if (mode == "vaes256") options.kernel = Kernel::vaes256;
-            else if (mode == "vaes512") options.kernel = Kernel::vaes512;
-            else if (mode == "vaes512-avx") options.kernel = Kernel::vaes512_avx;
-            else throw std::runtime_error("unknown kernel: " + std::string(mode));
+            else {
+                const auto found = std::find_if(kernels.begin(), kernels.end(), [&](Kernel kernel) {
+                    return kernel_name(kernel) == mode;
+                });
+                if (found == kernels.end()) throw std::runtime_error("unknown kernel: " + std::string(mode));
+                options.kernel = *found;
+            }
         } else throw std::runtime_error("unknown option: " + std::string(key));
     }
     if (options.benchmark && !options.api_explicit) options.api_port = 0;
@@ -88,7 +95,7 @@ Options parse_options(int argc, char** argv) {
 }
 
 void usage() {
-    std::cout << R"(VerusZen Miner 0.1.0 | VerusHash 2.3 | Linux x86-64
+    std::cout << "VerusZen Miner " VERUSZEN_VERSION << R"( | VerusHash 2.3 | Linux x86-64
 Usage:
   veruszen --pool stratum+tcp://host:port --wallet ADDRESS [options]
   veruszen --benchmark --threads 16 --seconds 20 [--kernel auto]
@@ -101,8 +108,10 @@ Usage:
   --password, -p TEXT  Defaults to x
   --diff1-target HEX   Override the Equihash diff-1 target for set_difficulty
   --threads, -t N      Defaults to all CPUs in the current affinity mask
-  --kernel MODE        auto, portable, aes, aes-avx, vaes256, vaes512, vaes512-avx
+  --kernel MODE        auto, portable, aes, aes-avx, vaes256, vaes512, vaes512-avx,
+                       journal, interleave2, vpcl256, vaes-vpcl256, vaes-vpcl512
   --no-affinity        Let the OS schedule workers inside the current mask
+  --placement MODE    spread across L3 caches (default), or compact by CPU ID
   --seconds N         Offline benchmark duration or optional mining time limit
   --share-timeout N   Seconds before a submit is counted unconfirmed (30)
   --job-timeout N     Seconds without a usable job before failover (120)
@@ -174,7 +183,7 @@ Json snapshot(const State& state, const Options& options, const History& history
     const int index = state.pool_index;
     const auto job = state.job.load();
     const double seconds = std::chrono::duration<double>(sample.at - state.started).count();
-    Json data = {{"version", "0.1.0"}, {"algorithm", "VerusHash 2.3"}, {"cpu", machine},
+    Json data = {{"version", VERUSZEN_VERSION}, {"algorithm", "VerusHash 2.3"}, {"cpu", machine},
         {"uptime_seconds", seconds}, {"threads", state.workers.size()}, {"affinity", options.pin},
         {"pool", index < 0 ? Json(nullptr) : Json(options.pool.endpoints[index].label())},
         {"worker", options.worker}, {"job", job ? Json(job->id) : Json(nullptr)},
@@ -196,7 +205,7 @@ Json snapshot(const State& state, const Options& options, const History& history
 
 int execute(Options options) {
     if (options.help) { usage(); return 0; }
-    if (options.version) { std::cout << "VerusZen 0.1.0 (VerusHash 2.3)\n"; return 0; }
+    if (options.version) { std::cout << "VerusZen " VERUSZEN_VERSION " (VerusHash 2.3)\n"; return 0; }
     init_hash();
     if (options.hash_hex) {
         std::cout << hex(reference_hash(unhex(*options.hash_hex))) << '\n';
@@ -213,15 +222,16 @@ int execute(Options options) {
     }
     const auto kernel = options.kernel.value_or(automatic_kernel());
     if (!supported(kernel)) throw std::runtime_error("requested kernel unavailable on this CPU/OS");
-    const auto cpus = available_cpus();
+    const auto cpus = available_cpus(options.placement);
     if (options.threads == 0) options.threads = static_cast<unsigned>(cpus.size());
     if (options.threads == 0 || options.threads > cpus.size()) throw std::runtime_error("threads exceed available logical CPUs");
 
     const auto isa = cpu_features();
-    const Json machine = {{"model", cpu_name()}, {"kernel", kernel_name(kernel)}, {"features",
+    const Json machine = {{"model", cpu_name()}, {"amd_family", isa.amd_family},
+        {"kernel", kernel_name(kernel)}, {"features",
         {{"aes_pclmul", isa.aes}, {"avx2", isa.avx2}, {"vaes", isa.vaes},
          {"vpclmulqdq", isa.vpclmul}, {"avx512f", isa.avx512}}}};
-    log("VerusZen 0.1.0 | VerusHash 2.3 | " + cpu_name() + " | " + std::string(kernel_name(kernel)) +
+    log("VerusZen " VERUSZEN_VERSION " | VerusHash 2.3 | " + cpu_name() + " | " + std::string(kernel_name(kernel)) +
         " | threads=" + std::to_string(options.threads));
     struct sigaction action{};
     action.sa_handler = signal_handler;

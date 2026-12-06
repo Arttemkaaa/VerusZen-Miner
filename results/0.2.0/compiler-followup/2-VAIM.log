@@ -1,0 +1,47 @@
+[    0.000] INFO  main: Started at 2026-12-07 01:34:26 MSK
+[    0.000] INFO  main: Agent agent=vaim/0.1.0 algo=VerusHash 2.3
+[    0.001] INFO  main: Pool url=stratum+tcp://127.0.0.1:45535
+[    0.001] INFO  main: Wallet wallet=offline-bench.ryzen-test
+[    0.001] INFO  main: Password pass=x
+[    0.001] INFO  main: Cpu workers=31
+[    0.022] INFO  api: Listening url=http://127.0.0.1:46703/
+[    0.023] INFO  net: Connecting host=127.0.0.1 port=45535 ssl=no
+[    0.024] INFO  pool: Set extra nonce nonce=20a1b2c3
+[    0.024] INFO  pool: Pool authorized miner wallet=offline-bench.ryzen-test
+[    0.025] INFO  job: Set job id=benchmark solution=09 clean=true
+[    0.068] INFO  pool: Accepted extra nonce subscription
+[    5.028] INFO  hash: total 34.683 MH/s avg (33.946 peak) accepted=0
+[    5.028] INFO  hash: cpu01 1.115 MH/s avg (1.093 peak) accepted=0
+[    5.028] INFO  hash: cpu02 1.121 MH/s avg (1.104 peak) accepted=0
+[    5.028] INFO  hash: cpu03 1.119 MH/s avg (1.088 peak) accepted=0
+[    5.029] INFO  hash: cpu04 1.123 MH/s avg (1.104 peak) accepted=0
+[    5.029] INFO  hash: cpu05 1.118 MH/s avg (1.097 peak) accepted=0
+[    5.029] INFO  hash: cpu06 1.119 MH/s avg (1.098 peak) accepted=0
+[    5.029] INFO  hash: cpu07 1.109 MH/s avg (1.082 peak) accepted=0
+[    5.029] INFO  hash: cpu08 1.112 MH/s avg (1.08 peak) accepted=0
+[    5.029] INFO  hash: cpu09 1.118 MH/s avg (1.099 peak) accepted=0
+[    5.030] INFO  hash: cpu10 1.119 MH/s avg (1.095 peak) accepted=0
+[    5.030] INFO  hash: cpu11 1.122 MH/s avg (1.098 peak) accepted=0
+[    5.030] INFO  hash: cpu12 1.118 MH/s avg (1.087 peak) accepted=0
+[    5.030] INFO  hash: cpu13 1.119 MH/s avg (1.097 peak) accepted=0
+[    5.030] INFO  hash: cpu14 1.123 MH/s avg (1.105 peak) accepted=0
+[    5.030] INFO  hash: cpu15 1.125 MH/s avg (1.109 peak) accepted=0
+[    5.031] INFO  hash: cpu16 1.118 MH/s avg (1.09 peak) accepted=0
+[    5.031] INFO  hash: cpu17 1.121 MH/s avg (1.099 peak) accepted=0
+[    5.031] INFO  hash: cpu18 1.115 MH/s avg (1.088 peak) accepted=0
+[    5.031] INFO  hash: cpu19 1.12 MH/s avg (1.091 peak) accepted=0
+[    5.031] INFO  hash: cpu20 1.119 MH/s avg (1.098 peak) accepted=0
+[    5.031] INFO  hash: cpu21 1.122 MH/s avg (1.101 peak) accepted=0
+[    5.032] INFO  hash: cpu22 1.114 MH/s avg (1.072 peak) accepted=0
+[    5.032] INFO  hash: cpu23 1.128 MH/s avg (1.108 peak) accepted=0
+[    5.032] INFO  hash: cpu24 1.12 MH/s avg (1.083 peak) accepted=0
+[    5.032] INFO  hash: cpu25 1.113 MH/s avg (1.094 peak) accepted=0
+[    5.032] INFO  hash: cpu26 1.12 MH/s avg (1.092 peak) accepted=0
+[    5.033] INFO  hash: cpu27 1.121 MH/s avg (1.096 peak) accepted=0
+[    5.033] INFO  hash: cpu28 1.117 MH/s avg (1.103 peak) accepted=0
+[    5.033] INFO  hash: cpu29 1.119 MH/s avg (1.096 peak) accepted=0
+[    5.033] INFO  hash: cpu30 1.118 MH/s avg (1.096 peak) accepted=0
+[    5.033] INFO  hash: cpu31 1.118 MH/s avg (1.103 peak) accepted=0
+[    7.033] WARN  net: Connection lost host=127.0.0.1 port=45535 ssl=no: Interrupted system call (os error 4)
+[    7.227] INFO  main: Shutting down
+resources rss_kib=11264 user_s=219.77 sys_s=0.00

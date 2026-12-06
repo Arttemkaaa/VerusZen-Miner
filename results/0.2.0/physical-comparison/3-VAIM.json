@@ -1,0 +1,17 @@
+{
+  "vaim": true,
+  "threads": 15,
+  "seconds": 7,
+  "shares_mock": 0,
+  "vaim_reported_mhs": [
+    19.168
+  ],
+  "resources": [
+    "11264",
+    "106.48",
+    "0.01"
+  ],
+  "status": [],
+  "binary_sha256": "ef01239ba188961ad44ffe89be631bc73d794aaf7de194fcc2b3a24200a1a037",
+  "kernel": null
+}

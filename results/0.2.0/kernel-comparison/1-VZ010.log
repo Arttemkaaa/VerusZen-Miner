@@ -1,0 +1,4 @@
+VerusZen 0.1.0 | VerusHash 2.3 | AMD Ryzen 9 9950X 16-Core Processor | aes-avx | threads=31
+Connecting to 127.0.0.1:47069
+{"affinity":false,"algorithm":"VerusHash 2.3","connections":1,"cpu":{"features":{"aes_pclmul":true,"avx2":true,"avx512f":true,"vaes":true,"vpclmulqdq":true},"kernel":"aes-avx","model":"AMD Ryzen 9 9950X 16-Core Processor"},"hashrate":{"10s":34827269.00813531,"60s":34827269.00813531,"900s":34827269.00813531,"total_hs":34827269.00813531},"job":null,"mode":"mining","pool":null,"pool_effective_hs":{"60s":0.0,"900s":0.0},"pool_rtt_ms":0.0,"resources":{"cpu_seconds":252.165073,"max_rss_kib":3840},"shares":{"accepted":0,"duplicate":0,"local_stale":0,"queue_dropped":0,"rejected":0,"stale":0,"unconfirmed":0},"threads":31,"total_hashes":280069120,"uptime_seconds":8.041661835,"version":"0.1.0","worker":"ryzen-test"}
+resources rss_kib=3840 user_s=252.15 sys_s=0.01

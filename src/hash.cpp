@@ -1,4 +1,5 @@
 #include "hash.hpp"
+#include "hash_parallel.hpp"
 
 #include "crypto/verus_hash.h"
 
@@ -88,11 +89,27 @@ uint64_t vex_clhash(void* key, const uint8_t* in, void* scratch) {
 } // namespace
 
 Cpu cpu_features() {
-    // GCC/Clang evaluate CPUID and check OS-enabled AVX state.
-    return {bool(__builtin_cpu_supports("aes") && __builtin_cpu_supports("pclmul") &&
-                 __builtin_cpu_supports("ssse3") && __builtin_cpu_supports("sse4.1")),
-            bool(__builtin_cpu_supports("avx2")), bool(__builtin_cpu_supports("vaes")),
-            bool(__builtin_cpu_supports("vpclmulqdq")), bool(__builtin_cpu_supports("avx512f"))};
+    unsigned eax, ebx, ecx, edx;
+    if (!__get_cpuid(0, &eax, &ebx, &ecx, &edx)) return {};
+    const bool amd = ebx == 0x68747541 && edx == 0x69746e65 && ecx == 0x444d4163; // AuthenticAMD
+    if (!__get_cpuid(1, &eax, &ebx, &ecx, &edx)) return {};
+
+    unsigned family = (eax >> 8) & 15;
+    if (family == 15) family += (eax >> 20) & 255;
+    constexpr unsigned aes_flags = bit_AES | bit_PCLMUL | bit_SSSE3 | bit_SSE4_1;
+    constexpr unsigned xsave_flags = bit_OSXSAVE | bit_AVX;
+    Cpu cpu{.aes = (ecx & aes_flags) == aes_flags, .avx2 = false, .vaes = false,
+            .vpclmul = false, .avx512 = false, .amd_family = amd ? family : 0};
+    if ((ecx & xsave_flags) != xsave_flags) return cpu;
+
+    unsigned xcr0, high;
+    asm volatile("xgetbv" : "=a"(xcr0), "=d"(high) : "c"(0));
+    if ((xcr0 & 6) != 6 || !__get_cpuid_count(7, 0, &eax, &ebx, &ecx, &edx)) return cpu;
+    cpu.avx2 = ebx & bit_AVX2;
+    cpu.vaes = ecx & (1u << 9);
+    cpu.vpclmul = ecx & (1u << 10);
+    cpu.avx512 = (xcr0 & 0xe6) == 0xe6 && (ebx & bit_AVX512F);
+    return cpu;
 }
 
 bool supported(Kernel kernel) {
@@ -101,6 +118,11 @@ bool supported(Kernel kernel) {
     case Kernel::portable: return true;
     case Kernel::aes: return cpu.aes;
     case Kernel::aes_avx: return cpu.aes && cpu.avx2;
+    case Kernel::journal:
+    case Kernel::interleave2: return cpu.aes && cpu.avx2;
+    case Kernel::vpcl256: return cpu.aes && cpu.avx2 && cpu.vpclmul;
+    case Kernel::vaes_vpcl256: return cpu.aes && cpu.avx2 && cpu.vpclmul && cpu.vaes;
+    case Kernel::vaes_vpcl512: return cpu.aes && cpu.avx2 && cpu.vpclmul && cpu.vaes && cpu.avx512;
     case Kernel::vaes256: return cpu.aes && cpu.avx2 && cpu.vaes;
     case Kernel::vaes512: return cpu.aes && cpu.avx2 && cpu.vaes && cpu.avx512;
     case Kernel::vaes512_avx: return cpu.aes && cpu.avx2 && cpu.vaes && cpu.avx512;
@@ -109,6 +131,8 @@ bool supported(Kernel kernel) {
 }
 
 Kernel automatic_kernel() {
+    // The Zen 5 dual-lane path is selected from measurements on that family.
+    if (cpu_features().amd_family == 0x1a && supported(Kernel::interleave2)) return Kernel::interleave2;
     if (supported(Kernel::aes_avx)) return Kernel::aes_avx;
     if (supported(Kernel::aes)) return Kernel::aes;
     return Kernel::portable;
@@ -122,6 +146,11 @@ std::string_view kernel_name(Kernel kernel) {
     case Kernel::vaes256: return "vaes256";
     case Kernel::vaes512: return "vaes512";
     case Kernel::vaes512_avx: return "vaes512-avx";
+    case Kernel::journal: return "journal";
+    case Kernel::interleave2: return "interleave2";
+    case Kernel::vpcl256: return "vpcl256";
+    case Kernel::vaes_vpcl256: return "vaes-vpcl256";
+    case Kernel::vaes_vpcl512: return "vaes-vpcl512";
     }
     throw std::logic_error("unknown kernel");
 }
@@ -146,6 +175,7 @@ Hasher::Hasher(Kernel kernel) {
     compress_ = native ? haraka512 : haraka512_port;
     expand_ = native ? haraka256 : haraka256_port;
     clhash_ = native ? aes_clhash : portable_clhash;
+    finalize_ = aes_final;
     switch (kernel) {
     case Kernel::portable: finalize_ = portable_final; break;
     case Kernel::aes: finalize_ = aes_final; break;
@@ -153,8 +183,16 @@ Hasher::Hasher(Kernel kernel) {
     case Kernel::vaes256: finalize_ = vaes256_final; break;
     case Kernel::vaes512: finalize_ = vaes512_final; break;
     case Kernel::vaes512_avx: finalize_ = vaes512_final; clhash_ = vex_clhash; break;
+    case Kernel::journal: batch_ = parallel_one; break;
+    case Kernel::interleave2: batch_ = parallel_two; width_ = 2; break;
+    case Kernel::vpcl256: batch_ = parallel_vpcl256; width_ = 2; break;
+    case Kernel::vaes_vpcl256: batch_ = parallel_vaes256; width_ = 2; finalize_ = vaes256_final; break;
+    case Kernel::vaes_vpcl512: batch_ = parallel_vaes512; width_ = 4; finalize_ = vaes512_final; break;
     }
+    if (batch_) lanes_ = std::make_unique_for_overwrite<HashLane[]>(width_);
 }
+
+Hasher::~Hasher() = default;
 
 void Hasher::prepare(Bytes prefix, Bytes tail_prefix) {
     if (prefix.size() % state_prefix_size || tail_prefix.size() != tail_size - sizeof(uint64_t))
@@ -173,7 +211,16 @@ void Hasher::prepare(Bytes prefix, Bytes tail_prefix) {
         expand_(key_.data() + offset, seed);
         seed = key_.data() + offset;
     }
-    std::copy_n(key_.begin(), pristine_.size(), pristine_.begin());
+    if (batch_) {
+        static_assert(sizeof(HashLane::key) == sizeof(key_));
+        for (unsigned i = 0; i < width_; ++i) std::memcpy(lanes_[i].key, key_.data(), key_.size());
+    } else {
+        std::copy_n(key_.begin(), pristine_.size(), pristine_.begin());
+    }
+}
+
+void Hasher::hash_batch(uint64_t nonce, LaneResults& digests) {
+    batch_(lanes_.get(), initial_.data(), nonce, digests, finalize_);
 }
 
 Digest Hasher::hash(uint64_t nonce) {
@@ -210,8 +257,7 @@ void hash_self_test() {
     if (empty == Digest{} || empty != reference_hash({})) throw std::runtime_error("empty hash mismatch");
 
     std::mt19937_64 random(23);
-    for (Kernel kernel : {Kernel::portable, Kernel::aes, Kernel::aes_avx, Kernel::vaes256,
-                          Kernel::vaes512, Kernel::vaes512_avx}) {
+    for (Kernel kernel : kernels) {
         if (!supported(kernel)) continue;
         Hasher hasher(kernel);
         for (const std::size_t size : {15, 47, 79, 335, 1487}) {
@@ -219,11 +265,17 @@ void hash_self_test() {
             for (auto& byte : message) byte = static_cast<uint8_t>(random());
             const auto prefix = size - tail_size;
             hasher.prepare(Bytes(message).first(prefix), Bytes(message).subspan(prefix, 7));
-            for (int i = 0; i < 64; ++i) {
+            for (int i = 0; i < (hasher.batched() ? 256 : 64); ++i) {
                 const uint64_t nonce = i < 2 ? (i == 0 ? 0 : UINT64_MAX) : random();
-                std::memcpy(message.data() + size - 8, &nonce, 8);
-                if (hasher.hash(nonce) != reference_hash(message))
-                    throw std::runtime_error("reference mismatch in " + std::string(kernel_name(kernel)));
+                LaneResults digests;
+                if (hasher.batched()) hasher.hash_batch(nonce, digests);
+                else digests[0] = hasher.hash(nonce);
+                for (unsigned lane = 0; lane < hasher.width(); ++lane) {
+                    const auto counter = nonce + lane;
+                    std::memcpy(message.data() + size - 8, &counter, 8);
+                    if (digests[lane] != reference_hash(message))
+                        throw std::runtime_error("reference mismatch in " + std::string(kernel_name(kernel)));
+                }
             }
         }
     }

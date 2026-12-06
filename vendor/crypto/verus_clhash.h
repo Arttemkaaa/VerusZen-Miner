@@ -16,6 +16,7 @@
  * Best used on recent x64 processors (Haswell or better).
  *
  **/
+// VerusZen change: track whether the reference key descriptor has been seeded.
 
 #ifndef INCLUDE_VERUS_CLHASH_H
 #define INCLUDE_VERUS_CLHASH_H

@@ -1,0 +1,15 @@
+{
+  "vaim": true,
+  "threads": 31,
+  "seconds": 8,
+  "shares_mock": 0,
+  "vaim_reported_mhs": [
+    33.46
+  ],
+  "resources": [
+    "11264",
+    "249.72",
+    "0.01"
+  ],
+  "status": []
+}

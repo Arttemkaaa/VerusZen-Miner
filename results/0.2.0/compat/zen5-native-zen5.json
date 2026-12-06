@@ -1,0 +1,20 @@
+{
+  "profile": "native-zen5",
+  "qemu_cpu": null,
+  "binary_sha256": "7813cdd8e5af3f18299195aacc3ba26f021be24885612e2a971d95fd24a40d67",
+  "cpu": {
+    "amd_family": 26,
+    "features": {
+      "aes_pclmul": true,
+      "avx2": true,
+      "avx512f": true,
+      "vaes": true,
+      "vpclmulqdq": true
+    },
+    "kernel": "interleave2",
+    "model": "AMD Ryzen 9 9950X 16-Core Processor"
+  },
+  "self_test": "VerusHash 2.3 self-test passed for all supported kernels",
+  "emulator_warnings": [],
+  "unsupported_kernel_exit": null
+}

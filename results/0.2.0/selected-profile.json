@@ -1,0 +1,10 @@
+{
+  "selected": "Clang19-Zen5",
+  "basis": "GCC-no-LTO",
+  "median_ratio_delta": {
+    "GCC-no-LTO": 0.0,
+    "Clang18-PGO": 0.03710744635534868
+  },
+  "zen5_gain": 0.04984868986079083,
+  "binary": "build-02-clang19-retry/veruszen"
+}

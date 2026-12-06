@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(VerusZen VERSION 0.1.0 LANGUAGES C CXX)
+project(VerusZen VERSION 0.2.0 LANGUAGES C CXX)
 
 if(NOT CMAKE_SYSTEM_NAME STREQUAL "Linux" OR NOT CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|amd64)$")
     message(FATAL_ERROR "VerusZen requires Linux x86-64")
@@ -10,6 +10,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(VERUSZEN_TUNE generic CACHE STRING "Compiler -mtune value")
 option(VERUSZEN_LTO "Enable link-time optimization" ON)
+option(VERUSZEN_ISOLATE_ISA "Keep ISA-specific translation units outside LTO" ON)
 option(VERUSZEN_CL_PRECOMPUTE "Precompute invariant CLHash 2.3 lane XORs" ON)
 if(VERUSZEN_LTO)
     include(CheckIPOSupported)
@@ -34,7 +35,7 @@ add_library(verushash STATIC
     vendor/crypto/utilstrencodings.cpp)
 target_include_directories(verushash PUBLIC vendor vendor/shims)
 target_compile_definitions(verushash PUBLIC ENABLE_VERUS_ISA)
-# Only these two translation units may use instructions beyond baseline x86-64.
+# Keep the legacy hardware intrinsics in dedicated translation units.
 set_source_files_properties(vendor/crypto/haraka.c vendor/crypto/verus_clhash.cpp
     PROPERTIES COMPILE_OPTIONS "-maes;-mpclmul;-mssse3;-msse4.1")
 if(VERUSZEN_CL_PRECOMPUTE)
@@ -57,8 +58,19 @@ target_compile_definitions(verushash_vex PRIVATE ENABLE_VERUS_ISA
     __verusclmulwithoutreduction64alignedrepeat_sv2_3=vz_vex_repeat_sv2_3)
 target_compile_options(verushash_vex PRIVATE -march=x86-64 -mtune=${VERUSZEN_TUNE} -mavx -fno-strict-aliasing -UNDEBUG)
 
-add_executable(veruszen src/main.cpp src/hash.cpp src/work.cpp src/net.cpp)
+add_executable(veruszen src/main.cpp src/hash.cpp src/hash_parallel.cpp src/work.cpp src/net.cpp)
+target_compile_definitions(veruszen PRIVATE VERUSZEN_VERSION="${PROJECT_VERSION}")
 set_source_files_properties(src/hash.cpp PROPERTIES COMPILE_OPTIONS "-fno-strict-aliasing")
+set_source_files_properties(src/hash_parallel.cpp PROPERTIES COMPILE_OPTIONS "-mavx2;-maes;-mpclmul;-fno-strict-aliasing")
+if(VERUSZEN_ISOLATE_ISA)
+    # Compile machine code here even in an IPO build. Neither the feature
+    # dispatch nor its callers can import a hardware kernel through LTO.
+    set_property(SOURCE vendor/crypto/haraka.c vendor/crypto/verus_clhash.cpp
+        src/hash.cpp src/hash_parallel.cpp APPEND PROPERTY COMPILE_OPTIONS -fno-lto)
+endif()
+if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+    set_property(SOURCE src/hash_parallel.cpp APPEND PROPERTY COMPILE_OPTIONS -Wno-maybe-uninitialized)
+endif()
 target_compile_options(veruszen PRIVATE -march=x86-64 -mtune=${VERUSZEN_TUNE} -Wall -Wextra -Wpedantic)
 target_link_libraries(veruszen PRIVATE verushash verushash_vex Threads::Threads Boost::headers nlohmann_json::nlohmann_json)
 

@@ -1,0 +1,126 @@
+{
+  "binary": "veruszen",
+  "feature_counts": {
+    "AES": 408,
+    "AVX": 2486,
+    "AVX2": 78,
+    "AVX512F": 42,
+    "CET_IBT": 5,
+    "CMOV": 570,
+    "CPUID": 20,
+    "INTEL186": 2,
+    "INTEL286": 1,
+    "INTEL386": 8206,
+    "INTEL486": 54,
+    "INTEL8086": 5137,
+    "MULTIBYTENOP": 417,
+    "PAUSE": 20,
+    "PCLMULQDQ": 249,
+    "SSE": 984,
+    "SSE2": 3209,
+    "SSE4_1": 2,
+    "SSSE3": 45,
+    "VAES": 48,
+    "VPCLMULQDQ": 6,
+    "X64": 43632,
+    "XSAVE": 9
+  },
+  "instructions": 65271,
+  "restricted_symbol_use": {
+    "AES": [
+      "__verusclmulwithoutreduction64alignedrepeat",
+      "__verusclmulwithoutreduction64alignedrepeat_sv2_1",
+      "haraka256",
+      "haraka512",
+      "haraka512_keyed",
+      "verusclhash_sv2_2_loop(long long __vector(2)*, long long __vector(2) const*, unsigned long, long long __vector(2)**, bool) [clone .llvm.15422784378496000162]",
+      "verusclhash_sv2_2_loop(long long __vector(2)*, long long __vector(2) const*, unsigned long, long long __vector(2)**, bool) [clone .llvm.3121470876636872506]",
+      "vz::(anonymous namespace)::Products vz::(anonymous namespace)::step<false>(vz::HashLane&, unsigned int)",
+      "vz::parallel_two(vz::HashLane*, unsigned char const*, unsigned long, std::array<std::array<unsigned char, 32ul>, 4ul>&, void (*)(unsigned char*, unsigned char const*, void const*))"
+    ],
+    "AVX": [
+      "verusclhash_sv2_2_loop(long long __vector(2)*, long long __vector(2) const*, unsigned long, long long __vector(2)**, bool) [clone .llvm.15422784378496000162]",
+      "void vz::(anonymous namespace)::wide2<false>(vz::HashLane*, unsigned char const*, unsigned long, std::array<std::array<unsigned char, 32ul>, 4ul>&, void (*)(unsigned char*, unsigned char const*, void const*))",
+      "void vz::(anonymous namespace)::wide2<true>(vz::HashLane*, unsigned char const*, unsigned long, std::array<std::array<unsigned char, 32ul>, 4ul>&, void (*)(unsigned char*, unsigned char const*, void const*))",
+      "vz::(anonymous namespace)::Products vz::(anonymous namespace)::step<false>(vz::HashLane&, unsigned int)",
+      "vz::(anonymous namespace)::Products vz::(anonymous namespace)::step<true>(vz::HashLane&, unsigned int)",
+      "vz::(anonymous namespace)::vaes256_final(unsigned char*, unsigned char const*, void const*) [clone .llvm.3840059072251584672]",
+      "vz::(anonymous namespace)::vaes512_final(unsigned char*, unsigned char const*, void const*) [clone .llvm.3840059072251584672]",
+      "vz::(anonymous namespace)::wide_aes(long long __vector(2), long long __vector(2), long long __vector(2) const*, int)",
+      "vz::parallel_one(vz::HashLane*, unsigned char const*, unsigned long, std::array<std::array<unsigned char, 32ul>, 4ul>&, void (*)(unsigned char*, unsigned char const*, void const*))",
+      "vz::parallel_two(vz::HashLane*, unsigned char const*, unsigned long, std::array<std::array<unsigned char, 32ul>, 4ul>&, void (*)(unsigned char*, unsigned char const*, void const*))",
+      "vz::parallel_vaes512(vz::HashLane*, unsigned char const*, unsigned long, std::array<std::array<unsigned char, 32ul>, 4ul>&, void (*)(unsigned char*, unsigned char const*, void const*))",
+      "vz_vex_clhash_sv2_3"
+    ],
+    "AVX2": [
+      "void vz::(anonymous namespace)::wide2<false>(vz::HashLane*, unsigned char const*, unsigned long, std::array<std::array<unsigned char, 32ul>, 4ul>&, void (*)(unsigned char*, unsigned char const*, void const*))",
+      "void vz::(anonymous namespace)::wide2<true>(vz::HashLane*, unsigned char const*, unsigned long, std::array<std::array<unsigned char, 32ul>, 4ul>&, void (*)(unsigned char*, unsigned char const*, void const*))",
+      "vz::(anonymous namespace)::vaes256_final(unsigned char*, unsigned char const*, void const*) [clone .llvm.3840059072251584672]",
+      "vz::(anonymous namespace)::vaes512_final(unsigned char*, unsigned char const*, void const*) [clone .llvm.3840059072251584672]",
+      "vz::(anonymous namespace)::wide_aes(long long __vector(2), long long __vector(2), long long __vector(2) const*, int)",
+      "vz::parallel_one(vz::HashLane*, unsigned char const*, unsigned long, std::array<std::array<unsigned char, 32ul>, 4ul>&, void (*)(unsigned char*, unsigned char const*, void const*))",
+      "vz::parallel_two(vz::HashLane*, unsigned char const*, unsigned long, std::array<std::array<unsigned char, 32ul>, 4ul>&, void (*)(unsigned char*, unsigned char const*, void const*))",
+      "vz::parallel_vaes512(vz::HashLane*, unsigned char const*, unsigned long, std::array<std::array<unsigned char, 32ul>, 4ul>&, void (*)(unsigned char*, unsigned char const*, void const*))"
+    ],
+    "AVX512F": [
+      "vz::(anonymous namespace)::vaes512_final(unsigned char*, unsigned char const*, void const*) [clone .llvm.3840059072251584672]",
+      "vz::parallel_vaes512(vz::HashLane*, unsigned char const*, unsigned long, std::array<std::array<unsigned char, 32ul>, 4ul>&, void (*)(unsigned char*, unsigned char const*, void const*))"
+    ],
+    "CET_IBT": [
+      "__do_global_dtors_aux",
+      "_fini",
+      "_init",
+      "_start",
+      "frame_dummy"
+    ],
+    "PCLMULQDQ": [
+      "__verusclmulwithoutreduction64alignedrepeat",
+      "__verusclmulwithoutreduction64alignedrepeat_sv2_1",
+      "verusclhash",
+      "verusclhash_sv2_1",
+      "verusclhash_sv2_2",
+      "verusclhash_sv2_2_loop(long long __vector(2)*, long long __vector(2) const*, unsigned long, long long __vector(2)**, bool) [clone .llvm.15422784378496000162]",
+      "verusclhash_sv2_2_loop(long long __vector(2)*, long long __vector(2) const*, unsigned long, long long __vector(2)**, bool) [clone .llvm.3121470876636872506]",
+      "verusclhash_sv2_3",
+      "void vz::(anonymous namespace)::wide2<false>(vz::HashLane*, unsigned char const*, unsigned long, std::array<std::array<unsigned char, 32ul>, 4ul>&, void (*)(unsigned char*, unsigned char const*, void const*))",
+      "void vz::(anonymous namespace)::wide2<true>(vz::HashLane*, unsigned char const*, unsigned long, std::array<std::array<unsigned char, 32ul>, 4ul>&, void (*)(unsigned char*, unsigned char const*, void const*))",
+      "vz::(anonymous namespace)::Products vz::(anonymous namespace)::step<false>(vz::HashLane&, unsigned int)",
+      "vz::(anonymous namespace)::Products vz::(anonymous namespace)::step<true>(vz::HashLane&, unsigned int)",
+      "vz::parallel_one(vz::HashLane*, unsigned char const*, unsigned long, std::array<std::array<unsigned char, 32ul>, 4ul>&, void (*)(unsigned char*, unsigned char const*, void const*))",
+      "vz::parallel_two(vz::HashLane*, unsigned char const*, unsigned long, std::array<std::array<unsigned char, 32ul>, 4ul>&, void (*)(unsigned char*, unsigned char const*, void const*))",
+      "vz::parallel_vaes512(vz::HashLane*, unsigned char const*, unsigned long, std::array<std::array<unsigned char, 32ul>, 4ul>&, void (*)(unsigned char*, unsigned char const*, void const*))",
+      "vz_vex_clhash_sv2_3"
+    ],
+    "SSE4_1": [
+      "verusclhash_sv2_2_loop(long long __vector(2)*, long long __vector(2) const*, unsigned long, long long __vector(2)**, bool) [clone .llvm.3121470876636872506]"
+    ],
+    "SSSE3": [
+      "__verusclmulwithoutreduction64alignedrepeat",
+      "__verusclmulwithoutreduction64alignedrepeat_sv2_1",
+      "verusclhash",
+      "verusclhash_sv2_1",
+      "verusclhash_sv2_2",
+      "verusclhash_sv2_2_loop(long long __vector(2)*, long long __vector(2) const*, unsigned long, long long __vector(2)**, bool) [clone .llvm.3121470876636872506]",
+      "verusclhash_sv2_3"
+    ],
+    "VAES": [
+      "vz::(anonymous namespace)::vaes256_final(unsigned char*, unsigned char const*, void const*) [clone .llvm.3840059072251584672]",
+      "vz::(anonymous namespace)::vaes512_final(unsigned char*, unsigned char const*, void const*) [clone .llvm.3840059072251584672]",
+      "vz::(anonymous namespace)::wide_aes(long long __vector(2), long long __vector(2), long long __vector(2) const*, int)"
+    ],
+    "VPCLMULQDQ": [
+      "void vz::(anonymous namespace)::wide2<false>(vz::HashLane*, unsigned char const*, unsigned long, std::array<std::array<unsigned char, 32ul>, 4ul>&, void (*)(unsigned char*, unsigned char const*, void const*))",
+      "void vz::(anonymous namespace)::wide2<true>(vz::HashLane*, unsigned char const*, unsigned long, std::array<std::array<unsigned char, 32ul>, 4ul>&, void (*)(unsigned char*, unsigned char const*, void const*))",
+      "vz::parallel_vaes512(vz::HashLane*, unsigned char const*, unsigned long, std::array<std::array<unsigned char, 32ul>, 4ul>&, void (*)(unsigned char*, unsigned char const*, void const*))"
+    ],
+    "XSAVE": [
+      "vz::(anonymous namespace)::execute(vz::(anonymous namespace)::Options)",
+      "vz::automatic_kernel()",
+      "vz::cpu_features()",
+      "vz::init_hash()",
+      "vz::supported(vz::Kernel)"
+    ]
+  },
+  "sha256": "7813cdd8e5af3f18299195aacc3ba26f021be24885612e2a971d95fd24a40d67",
+  "violations": []
+}

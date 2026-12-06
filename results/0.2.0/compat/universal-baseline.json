@@ -1,0 +1,20 @@
+{
+  "profile": "baseline",
+  "qemu_cpu": "qemu64,-avx,-xsave,-aes,-pclmulqdq",
+  "binary_sha256": "fb927e61d53582daf90c431842ac19bdd657ca4045009259f424a0a5cc9de64e",
+  "cpu": {
+    "amd_family": 15,
+    "features": {
+      "aes_pclmul": false,
+      "avx2": false,
+      "avx512f": false,
+      "vaes": false,
+      "vpclmulqdq": false
+    },
+    "kernel": "portable",
+    "model": "AMD Ryzen 9 9950X 16-Core Processor"
+  },
+  "self_test": "VerusHash 2.3 self-test passed for all supported kernels",
+  "emulator_warnings": [],
+  "unsupported_kernel_exit": 1
+}

@@ -1,0 +1,60 @@
+{
+  "vaim": false,
+  "threads": 31,
+  "seconds": 7,
+  "shares_mock": 1,
+  "vaim_reported_mhs": [],
+  "resources": [
+    "3840",
+    "224.14",
+    "0.01"
+  ],
+  "status": [
+    {
+      "affinity": false,
+      "algorithm": "VerusHash 2.3",
+      "connections": 1,
+      "cpu": {
+        "amd_family": 26,
+        "features": {
+          "aes_pclmul": true,
+          "avx2": true,
+          "avx512f": true,
+          "vaes": true,
+          "vpclmulqdq": true
+        },
+        "kernel": "interleave2",
+        "model": "AMD Ryzen 9 9950X 16-Core Processor"
+      },
+      "hashrate": {
+        "10s": 42795774.50506162,
+        "60s": 42795774.50506162,
+        "900s": 42795774.50506162,
+        "total_hs": 42795774.50506162
+      },
+      "job": "benchmark",
+      "pool": "127.0.0.1:45745",
+      "pool_effective_hs": {
+        "60s": 53463157.52483986,
+        "900s": 53463157.52483986
+      },
+      "pool_rtt_ms": 18.948535,
+      "shares": {
+        "accepted": 1,
+        "duplicate": 0,
+        "local_stale": 0,
+        "queue_dropped": 0,
+        "rejected": 0,
+        "stale": 0,
+        "unconfirmed": 0
+      },
+      "threads": 31,
+      "total_hashes": 214875136,
+      "uptime_seconds": 5.020942803,
+      "version": "0.2.0",
+      "worker": "ryzen-test"
+    }
+  ],
+  "binary_sha256": "26dc693909dcbffb274a3fb9230dae4bef9077026a8288af563869cbabf0a003",
+  "kernel": "interleave2"
+}

@@ -1,0 +1,31 @@
+[    0.000] INFO  main: Started at 2026-12-07 01:38:53 MSK
+[    0.000] INFO  main: Agent agent=vaim/0.1.0 algo=VerusHash 2.3
+[    0.001] INFO  main: Pool url=stratum+tcp://127.0.0.1:47827
+[    0.001] INFO  main: Wallet wallet=offline-bench.ryzen-test
+[    0.001] INFO  main: Password pass=x
+[    0.001] INFO  main: Cpu workers=15
+[    0.022] INFO  net: Connecting host=127.0.0.1 port=47827 ssl=no
+[    0.022] INFO  api: Listening url=http://127.0.0.1:46705/
+[    0.023] INFO  pool: Set extra nonce nonce=20a1b2c3
+[    0.024] INFO  pool: Pool authorized miner wallet=offline-bench.ryzen-test
+[    0.024] INFO  job: Set job id=benchmark solution=09 clean=true
+[    0.065] INFO  pool: Accepted extra nonce subscription
+[    5.024] INFO  hash: total 18.842 MH/s avg (19.005 peak) accepted=0
+[    5.025] INFO  hash: cpu01 1.258 MH/s avg (1.269 peak) accepted=0
+[    5.025] INFO  hash: cpu02 1.262 MH/s avg (1.267 peak) accepted=0
+[    5.025] INFO  hash: cpu03 1.259 MH/s avg (1.265 peak) accepted=0
+[    5.025] INFO  hash: cpu04 1.255 MH/s avg (1.265 peak) accepted=0
+[    5.025] INFO  hash: cpu05 1.26 MH/s avg (1.259 peak) accepted=0
+[    5.026] INFO  hash: cpu06 1.255 MH/s avg (1.265 peak) accepted=0
+[    5.026] INFO  hash: cpu07 1.255 MH/s avg (1.268 peak) accepted=0
+[    5.026] INFO  hash: cpu08 1.256 MH/s avg (1.278 peak) accepted=0
+[    5.026] INFO  hash: cpu09 1.257 MH/s avg (1.273 peak) accepted=0
+[    5.026] INFO  hash: cpu10 1.242 MH/s avg (1.255 peak) accepted=0
+[    5.026] INFO  hash: cpu11 1.263 MH/s avg (1.276 peak) accepted=0
+[    5.026] INFO  hash: cpu12 1.255 MH/s avg (1.262 peak) accepted=0
+[    5.026] INFO  hash: cpu13 1.255 MH/s avg (1.266 peak) accepted=0
+[    5.027] INFO  hash: cpu14 1.253 MH/s avg (1.264 peak) accepted=0
+[    5.027] INFO  hash: cpu15 1.257 MH/s avg (1.273 peak) accepted=0
+[    7.029] WARN  net: Connection lost host=127.0.0.1 port=47827 ssl=no: Interrupted system call (os error 4)
+[    7.227] INFO  main: Shutting down
+resources rss_kib=11264 user_s=106.16 sys_s=0.00

@@ -16,6 +16,7 @@
  * is to more effectively equalize FPGAs over GPUs and CPUs.
  *
  **/
+// VerusZen change: optional precomputation of message-invariant lane XORs.
 // The node block miner is omitted. It needs CBlockHeader and
 // CVerusHashV2bWriter, which this library does not build.
 #include "crypto/verus_hash.h"

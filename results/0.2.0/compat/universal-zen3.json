@@ -1,0 +1,27 @@
+{
+  "profile": "zen3",
+  "qemu_cpu": "EPYC-Milan-v1",
+  "binary_sha256": "fb927e61d53582daf90c431842ac19bdd657ca4045009259f424a0a5cc9de64e",
+  "cpu": {
+    "amd_family": 25,
+    "features": {
+      "aes_pclmul": true,
+      "avx2": true,
+      "avx512f": false,
+      "vaes": false,
+      "vpclmulqdq": false
+    },
+    "kernel": "aes-avx",
+    "model": "AMD Ryzen 9 9950X 16-Core Processor"
+  },
+  "self_test": "VerusHash 2.3 self-test passed for all supported kernels",
+  "emulator_warnings": [
+    "qemu-x86_64: warning: TCG doesn't support requested feature: CPUID.80000001H:ECX.misalignsse [bit 7]",
+    "qemu-x86_64: warning: TCG doesn't support requested feature: CPUID.80000001H:ECX.topoext [bit 22]",
+    "qemu-x86_64: warning: TCG doesn't support requested feature: CPUID.80000001H:ECX.perfctr-core [bit 23]",
+    "qemu-x86_64: warning: TCG doesn't support requested feature: CPUID.80000008H:EBX.clzero [bit 0]",
+    "qemu-x86_64: warning: TCG doesn't support requested feature: CPUID.0DH:EAX.xsavec [bit 1]",
+    "qemu-x86_64: warning: TCG doesn't support requested feature: CPUID.0DH:EAX.xsaves [bit 3]"
+  ],
+  "unsupported_kernel_exit": 1
+}
