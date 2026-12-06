@@ -1,0 +1,27 @@
+VerusZen 0.1.0 | VerusHash 2.3 | AMD Ryzen 9 9950X 16-Core Processor | vaes512 | threads=31
+Connecting to vrsc.bobfarm.icu:3335
+Job 000714ee target=000000050d8b080b6c49da43b2e24509239a3e0955186556a0fb92b80316392f clean=1
+Hashrate 0.000000 MH/s | accepted=0 rejected=0
+Share submitted id=3 job=000714ee
+Share accepted id=3 job=000714ee rtt_ms=229
+Hashrate 32.549116 MH/s | accepted=1 rejected=0
+Job 00071585 target=000000050d8b080b6c49da43b2e24509239a3e0955186556a0fb92b80316392f clean=0
+Hashrate 35.293249 MH/s | accepted=1 rejected=0
+Share submitted id=4 job=00071585
+Share accepted id=4 job=00071585 rtt_ms=223
+Hashrate 35.034849 MH/s | accepted=2 rejected=0
+Hashrate 34.983144 MH/s | accepted=2 rejected=0
+Job 00071631 target=000000050d8b080b6c49da43b2e24509239a3e0955186556a0fb92b80316392f clean=0
+Share submitted id=5 job=00071631
+Share accepted id=5 job=00071631 rtt_ms=217
+Hashrate 34.293357 MH/s | accepted=3 rejected=0
+Hashrate 34.453941 MH/s | accepted=3 rejected=0
+Hashrate 34.003155 MH/s | accepted=3 rejected=0
+Job 000716d5 target=000000050d8b080b6c49da43b2e24509239a3e0955186556a0fb92b80316392f clean=0
+Job 000716de target=000000050d8b080b6c49da43b2e24509239a3e0955186556a0fb92b80316392f clean=1
+Job 000716e4 target=000000050d8b080b6c49da43b2e24509239a3e0955186556a0fb92b80316392f clean=1
+Hashrate 32.030770 MH/s | accepted=3 rejected=0
+Hashrate 32.717464 MH/s | accepted=3 rejected=0
+Share submitted id=6 job=000716e4
+Share accepted id=6 job=000716e4 rtt_ms=222
+Job 00071747 target=0000000a34040a50a1114204bc993b3de9cab1f070c8b59a218bd0221ce50811 clean=0

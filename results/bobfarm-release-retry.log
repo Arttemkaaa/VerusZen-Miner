@@ -1,0 +1,7 @@
+VerusZen 0.1.0 | VerusHash 2.3 | AMD Ryzen 9 9950X 16-Core Processor | aes-avx | threads=31
+Connecting to vrsc.bobfarm.icu:3335
+Job 00072690 target=000000050d8b080b6c49da43b2e24509239a3e0955186556a0fb92b80316392f clean=1
+Share submitted id=3 job=00072690
+Share accepted id=3 job=00072690 rtt_ms=219
+Share submitted id=4 job=00072690
+Share accepted id=4 job=00072690 rtt_ms=217
